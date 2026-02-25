@@ -1,6 +1,6 @@
 import { Resend } from 'resend';
 import dotenv from 'dotenv';
-
+ 
 dotenv.config();
 
 if (!process.env.RESEND_API) {

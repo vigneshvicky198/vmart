@@ -13,9 +13,6 @@ const generateRefreshToken = async(userId)=>{
     {refresh_token: token}
 );
     return token;
-
-
-
 }
 
 export default generateRefreshToken;

@@ -5,12 +5,12 @@ cloudinary.config({
     api_key : process.env.CLODINARY_API_KEY,
     api_secret : process.env.CLODINARY_API_SECRET_KEY
 })
-
-const uploadImageClodinary = async(image)=>{
+ 
+const uploadImageCloudinary = async(image)=>{
     const buffer = image?.buffer || Buffer.from(await image.arrayBuffer())
 
     const uploadImage = await new Promise((resolve,reject)=>{
-        cloudinary.uploader.upload_stream({ folder : "binkit"},(error,uploadResult)=>{
+        cloudinary.uploader.upload_stream({  folder : "binkit"},(error,uploadResult)=>{
             return resolve(uploadResult)
         }).end(buffer)
     })

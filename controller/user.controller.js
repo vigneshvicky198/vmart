@@ -4,11 +4,12 @@ import  sendEmail from '../config/sendEmail.js'
 import  verifyEmailTemplate  from  '../utils/verifyEmailTemplate.js'
 import generateAccessToken from '../utils/generateAcessToken.js';
 import generateRefreshToken from '../utils/generateRefreshToken.js';
+import uploadImageClodinary from '../utils/uploadImageCloudinary.js';
 
 
 
 export async function registerUserController(request, response) {
-    
+             
     try {
         const {name , email, password} = request.body;
         if(!name || !email || !password) {
@@ -17,7 +18,7 @@ export async function registerUserController(request, response) {
                 error: true, 
                 success: false});
         }
-
+                
         const  user = await UserModel.findOne({name});
         if(user) {
             return response.status(400).json({
@@ -25,7 +26,7 @@ export async function registerUserController(request, response) {
                 error: true, 
                 success: false});
         }
-
+               
          const salt = await bcryptjs.genSalt();
          const hashedPassword = await bcryptjs.hash(password, salt);
 
@@ -34,12 +35,12 @@ export async function registerUserController(request, response) {
             email,
             password: hashedPassword
          };
-
+                        
          const newUser = new UserModel(payload);
          const save = await newUser.save();
 
         
-
+                         
          const verifyEmailUrl = `${process.env.FRONTEND_URL}/verify-email?code=${save?._id}`;
 
          const verifyEmail = await sendEmail({
@@ -49,7 +50,7 @@ export async function registerUserController(request, response) {
                 name,
                 url : verifyEmailUrl
             })
-
+                          
          })
               console.log("verify email info", verifyEmail);
             return response.json({
@@ -58,20 +59,20 @@ export async function registerUserController(request, response) {
                 success: true,
                 data: save
             });
-
+                   
     } catch (error) {
         return response.status(500).json({ 
             message: error.message || error, 
             error: true,    
             success: false});
     }   
-
+                 
 }
 
 
 export async function verifyEmailController(request, response) {
-    try {
-
+    try { 
+                    
         const {code} = request.query;
         const user = await UserModel.findOne({_id: code});
         if(!user) {
@@ -80,7 +81,7 @@ export async function verifyEmailController(request, response) {
                 error: true, 
                 success: false});
         }   
-
+                 
         const updateUser = await UserModel.updateOne(
             {verify_email: true}
         );
@@ -96,19 +97,19 @@ export async function verifyEmailController(request, response) {
             success: false});
     }
 }
-
+            
 export async function loginController(request, response) {
     try {
          const { email, password} = request.body;
-
+               
          if(!email || !password) {  
-
+               
             return response.status(400).json({
                 message: "Email and password are required", 
                 error: true, 
                 success: false});
          }
-
+                  
          const user = await UserModel.findOne({email});
             if(!user) {     
                 return response.status(400).json({
@@ -116,16 +117,16 @@ export async function loginController(request, response) {
                     error: true, 
                     success: false});
             }   
-
+                   
             if(user.status !== 'active') {
                 return response.status(400).json({
                     message: "User account is not active",
                     error: true, 
                     success: false});
             }
-
+                    
             const checkpassword = await bcryptjs.compare(password, user.password);
-
+                  `                                                                                                                                                                                                                                                                                                                                                 `
             if(!checkpassword) {
                 return response.status(400).json({
                     message: "Invalid password", 
@@ -231,3 +232,4 @@ export async  function uploadAvatar(request,response){
     }
 }
 
+ 
